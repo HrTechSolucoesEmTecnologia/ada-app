@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 // Endereço público da Ada. Na Vercel, VERCEL_PROJECT_PRODUCTION_URL é preenchida sozinha
 // com o domínio de produção; ADA_URL_DO_SITE permite forçar um domínio próprio.
 const urlDoSite =
-  process.env.ADA_URL_DO_SITE ??
+  process.env.ADA_URL_DO_SITE?.trim() ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
