@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* Paleta da Ada: tokens claros e escuros. Os componentes só usam estes nomes. */
+:root {
+  --fundo: #f7f7fb;
+  --painel: #ffffff;
+  --painel-2: #f0f0f6;
+  --borda: #e3e3ee;
+  --texto: #15151f;
+  --suave: #62627a;
+  --destaque: #6d4aff;
+  --destaque-2: #00b3c7;
+  --destaque-texto: #ffffff;
+  --perigo: #d93a4a;
+  --codigo: #f3f2fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0b0b12;
+    --painel: #12121c;
+    --painel-2: #1a1a27;
+    --borda: #262636;
+    --texto: #ececf4;
+    --suave: #9a9ab3;
+    --destaque: #8b6dff;
+    --destaque-2: #22d3e6;
+    --destaque-texto: #ffffff;
+    --perigo: #ff6b78;
+    --codigo: #0f0f18;
+  }
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-painel: var(--painel);
+  --color-painel-2: var(--painel-2);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-destaque: var(--destaque);
+  --color-destaque-2: var(--destaque-2);
+  --color-destaque-texto: var(--destaque-texto);
+  --color-perigo: var(--perigo);
+  --color-codigo: var(--codigo);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.gradiente-ada {
+  background-image: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+}
+
+.texto-gradiente {
+  background-image: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Texto em Markdown vindo da IA */
+.markdown {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.markdown > * + * {
+  margin-top: 0.75em;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-weight: 650;
+  line-height: 1.3;
+  margin-top: 1.1em;
+}
+.markdown h1 { font-size: 1.3em; }
+.markdown h2 { font-size: 1.15em; }
+.markdown h3 { font-size: 1.05em; }
+.markdown ul { list-style: disc; padding-left: 1.4em; }
+.markdown ol { list-style: decimal; padding-left: 1.4em; }
+.markdown li + li { margin-top: 0.25em; }
+.markdown a { color: var(--destaque); text-decoration: underline; text-underline-offset: 2px; }
+.markdown strong { font-weight: 650; }
+.markdown blockquote { border-left: 3px solid var(--borda); padding-left: 0.9em; color: var(--suave); }
+.markdown :not(pre) > code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.88em;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+.markdown table { width: 100%; border-collapse: collapse; font-size: 0.92em; display: block; overflow-x: auto; }
+.markdown th,
+.markdown td { border: 1px solid var(--borda); padding: 0.4em 0.6em; text-align: left; }
+.markdown th { background: var(--painel-2); }
+.markdown hr { border-color: var(--borda); }
+
+/* Cursor piscando enquanto a Ada "digita" */
+.cursor-digitando::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--destaque);
+  border-radius: 2px;
+  animation: piscar 1s steps(2) infinite;
+}
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-digitando::after { animation: none; }
+}
