@@ -11,7 +11,9 @@ import "server-only";
  */
 
 const JANELA_MS = 60_000;
-const MAXIMO_POR_JANELA = Number(process.env.ADA_LIMITE_POR_MINUTO ?? 15);
+// Variável vazia, com texto ou zero cai no padrão (15): um limite 0 bloquearia todo mundo
+const limiteConfigurado = Number.parseInt(process.env.ADA_LIMITE_POR_MINUTO ?? "", 10);
+const MAXIMO_POR_JANELA = limiteConfigurado > 0 ? limiteConfigurado : 15;
 
 const pedidosPorIp = new Map<string, number[]>();
 
